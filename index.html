@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -192,7 +192,6 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .btn-sm:active{transform:scale(.96)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .action-col{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-.speech-note{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;margin-top:-2px;line-height:1.5}
 
 /* ── process ── */
 .toggle-line{display:flex;align-items:center;justify-content:center;gap:6px;width:100.0%;padding:12px;font-size:13.5px;
@@ -258,25 +257,6 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .kp-key.fn{font-size:16px;color:#475569;background:#EAEEF5}
 .kp-done{height:54px;margin-top:10px;border-radius:16px;width:100.0%;background:linear-gradient(180deg,var(--gold2),var(--gold));
   color:var(--navy);font-size:17px;font-weight:900;box-shadow:0 6px 16px rgba(250,204,21,.35)}
-
-/* speech sheet */
-.sp-body{padding:4px 2px 2px;text-align:center}
-.sp-mic{width:84px;height:84px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;
-  font-size:36px;background:linear-gradient(160deg,#14365C,#1B4A78);color:var(--gold);position:relative}
-.sp-mic.listening::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(250,204,21,.55);
-  animation:pulse 1.3s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.92);opacity:.9}100.0%{transform:scale(1.25);opacity:0}}
-.sp-title{font-size:18px;font-weight:900;color:var(--navy)}
-.sp-sub{font-size:12.5px;color:var(--sub);font-weight:700;margin-top:5px;line-height:1.55}
-.sp-heard{margin-top:12px;background:#F6F8FB;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:700;
-  color:#334155;text-align:left;min-height:44px}
-.sp-list{margin:10px 0 2px;text-align:left;display:flex;flex-direction:column;gap:6px}
-.sp-item{display:flex;align-items:center;justify-content:space-between;background:#F0FDF4;border:1px solid #BBF7D0;
-  border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;color:#14532D}
-.sp-item b{font-weight:900;color:#065F46}
-.sp-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.sp-actions .btn-gold{height:52px;font-size:16px}
-.sp-actions .btn-line{height:46px;font-size:14px}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;
@@ -386,6 +366,77 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .note-box{background:#F6F8FB;border-radius:14px;padding:12px 13px;font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.65}
 .file-btn{position:relative;overflow:hidden}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100.0%;height:100.0%}
+
+/* ── accordion (단계별 접이식 입력) ── */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+.acc-h{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;padding:8px 12px;text-align:left}
+.acc-h:active{background:#F7F9FC}
+.acc-num{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--gold);
+  font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.acc.open .acc-num{background:var(--gold);color:var(--navy)}
+.acc-title{flex:0 0 auto;font-size:15px;font-weight:900;letter-spacing:-.4px;color:var(--ink);white-space:nowrap}
+.acc-sum{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:800;color:var(--sub);
+  white-space:nowrap;line-height:1.2}
+.acc.open .acc-sum{color:var(--navy)}
+.acc-ar{flex:0 0 auto;width:14px;text-align:center;font-size:14px;color:#94A3B8;transition:transform .2s ease;line-height:1}
+.acc.open .acc-ar{transform:rotate(180deg);color:var(--navy)}
+.acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .24s ease, visibility 0s linear .24s}
+.acc.open .acc-body{grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .24s ease, visibility 0s linear 0s}
+.acc-body>.acc-in{overflow:hidden;min-height:0}
+.acc-pad{padding:2px 16px 18px}
+.acc-hint{font-size:12px;font-weight:700;color:var(--sub);line-height:1.5;margin:0 0 10px}
+.acc-hint-top{margin:0 0 8px}
+@media (max-width:380px){
+  .acc-h{gap:6px;padding:8px 10px}
+  .acc-num{width:26px;height:26px;font-size:14px}
+  .acc-title{font-size:14px;letter-spacing:-.5px}
+  .acc-sum{font-size:11px}
+}
+
+/* ── 순서 안내 한 줄 ── */
+.flow-guide{display:flex;align-items:center;justify-content:center;margin:0 0 10px;padding:9px 10px;
+  background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;
+  font-size:12.5px;font-weight:900;color:#78350F;text-align:center;line-height:1.4;letter-spacing:-.2px}
+
+/* ── 임시저장 / 최종확정 버튼 ── */
+.final-actions{margin-bottom:10px}
+.btn-reset-line{height:46px;font-size:13.5px;color:var(--sub);margin-bottom:14px}
+
+/* ── 최근 계산 기록(임시저장 비교) ── */
+.hist-card{margin-bottom:14px}
+.hist-toggle{gap:8px;padding:2px 2px;min-height:44px}
+.hist-ttl{flex:0 0 auto;font-size:14.5px;font-weight:900;color:var(--navy);white-space:nowrap}
+.hist-ttl b{font-weight:900;color:var(--sub);font-size:13px}
+.hist-sum{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:800;color:var(--emerald-d);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-body{display:none;margin-top:10px;border-top:1px solid var(--line2);padding-top:12px}
+.hist-card.open .hist-body{display:block}
+.hist-empty{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.6;background:#F6F8FB;border-radius:12px;padding:12px 13px;text-align:center}
+.hist-empty.hide{display:none}
+.hist-list{display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;align-items:stretch;gap:6px}
+.hrow-main{flex:1;min-width:0;text-align:left;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;
+  padding:10px 11px;display:flex;flex-direction:column;gap:3px}
+.hrow-main:active{background:#EEF2F8}
+.hrow-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.hrow-time{font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap}
+.hrow-mk{font-size:11px;font-weight:800;color:#1E3A8A;background:#E0E7FF;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.hrow-badge{font-size:10.5px;font-weight:900;color:#78350F;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  border-radius:999px;padding:2px 7px;white-space:nowrap}
+.hrow-mid{font-size:13px;font-weight:800;color:#334155;line-height:1.35}
+.hrow-mid b{font-weight:900}
+.hrow-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow-acts{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.hrow-conf{width:46px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-size:12px;font-weight:900}
+.hrow-del{width:46px;height:30px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:12px;font-weight:900}
+.hist-clear{margin-top:10px;height:44px;font-size:13.5px;color:#B91C1C;border-color:#FECACA;background:#FEF2F2}
+
+/* ── 상품함 확정 배지 ── */
+.pc-badge{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#166534;background:#DCFCE7;border:1px solid #BBF7D0;
+  border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pc-top b{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -422,114 +473,166 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
         </div>
       </div>
 
-      <div class="card inv-card">
-        <div class="card-h"><h3>🎯 목표 마진 판매가 역산</h3><span class="hint">얼마에 팔면 될까?</span></div>
-        <div class="seg small" id="targetSeg">
-          <button data-m="10">10%</button>
-          <button data-m="20" class="on">20%</button>
-          <button data-m="30">30%</button>
-          <button data-m="40">40%</button>
-        </div>
-        <div class="inv-out">
-          <div><span>권장 판매가</span><b id="invRec">14,397원</b></div>
-          <button class="btn-ghost" id="btnRound100"><span>100원 올림 적용</span><b id="invRound">14,400원</b></button>
-        </div>
-        <div class="inv-be">손익분기 판매가 (마진 0%) <b id="invBE">10,880원</b></div>
-        <div class="inv-msg" id="invMsg"></div>
-      </div>
+      <div class="flow-guide">① → ② → ③ 순서대로 누르면 위에 결과가 나와요</div>
 
-      <div class="card">
-        <div class="card-h"><h3><span class="step">1</span> 가격·원가</h3><span class="hint">줄을 누르면 큰 숫자판</span></div>
-        <div class="rows">
-          <button class="row" data-field="price" id="row_price">
-            <span class="row-ic">₩</span>
-            <span class="row-l"><b>판매가</b><i>고객이 결제하는 가격 (부가세 포함)</i></span>
-            <span class="row-v" id="v_price">19,900원</span>
-          </button>
-          <button class="row" data-field="cost" id="row_cost">
-            <span class="row-ic">📦</span>
-            <span class="row-l"><b>도매·매입가</b><i>내가 사온 원가 (부가세 포함)</i></span>
-            <span class="row-v" id="v_cost">6,300원</span>
-          </button>
-          <button class="row" data-field="pack" id="row_pack">
-            <span class="row-ic">🎁</span>
-            <span class="row-l"><b>포장비</b><i>박스·완충재·테이프</i></span>
-            <span class="row-v" id="v_pack">500원</span>
-          </button>
-          <button class="row" data-field="ad" id="row_ad">
-            <span class="row-ic">📣</span>
-            <span class="row-l"><b>광고비 (건당)</b><i>선택 · 1건에 나눠 넣는 광고비</i></span>
-            <span class="row-v" id="v_ad">0원</span>
-          </button>
+      <div class="acc open" id="acc1">
+        <button class="acc-h" type="button" aria-expanded="true" aria-controls="acc1Body" data-acc="1">
+          <span class="acc-num">1</span>
+          <span class="acc-title">가격·원가 입력</span>
+          <span class="acc-sum" id="sum1">19,900 / 6,300원</span>
+          <span class="acc-ar" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body" id="acc1Body">
+          <div class="acc-in"><div class="acc-pad">
+            <div class="acc-hint acc-hint-top">아래 항목을 누르면 큰 숫자판이 열려요</div>
+            <div class="rows">
+              <button class="row" data-field="price" id="row_price">
+                <span class="row-ic">₩</span>
+                <span class="row-l"><b>판매가</b><i>고객이 결제하는 가격 (부가세 포함)</i></span>
+                <span class="row-v" id="v_price">19,900원</span>
+              </button>
+              <button class="row" data-field="cost" id="row_cost">
+                <span class="row-ic">📦</span>
+                <span class="row-l"><b>도매·매입가</b><i>내가 사온 원가 (부가세 포함)</i></span>
+                <span class="row-v" id="v_cost">6,300원</span>
+              </button>
+              <button class="row" data-field="pack" id="row_pack">
+                <span class="row-ic">🎁</span>
+                <span class="row-l"><b>포장비</b><i>박스·완충재·테이프</i></span>
+                <span class="row-v" id="v_pack">500원</span>
+              </button>
+              <button class="row" data-field="ad" id="row_ad">
+                <span class="row-ic">📣</span>
+                <span class="row-l"><b>광고비 (건당)</b><i>선택 · 1건에 나눠 넣는 광고비</i></span>
+                <span class="row-v" id="v_ad">0원</span>
+              </button>
+            </div>
+          </div></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-h"><h3><span class="step">2</span> 마켓·수수료</h3><span class="hint">수수료율 직접 수정 OK</span></div>
-        <div class="chips" id="marketChips"></div>
-        <div class="rows">
-          <button class="row" data-field="feeRate" id="row_feeRate">
-            <span class="row-ic">%</span>
-            <span class="row-l"><b>수수료율</b><i id="feeRateNote">마켓이 떼 가는 수수료율</i></span>
-            <span class="row-v" id="v_feeRate">6.63%</span>
-          </button>
+      <div class="acc" id="acc2">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc2Body" data-acc="2">
+          <span class="acc-num">2</span>
+          <span class="acc-title">마켓·수수료 선택</span>
+          <span class="acc-sum" id="sum2">스마트스토어 6.63%</span>
+          <span class="acc-ar" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body" id="acc2Body">
+          <div class="acc-in"><div class="acc-pad">
+            <div class="acc-hint">한 상품(한 주문) 기준 판매 마켓 1곳을 선택하세요.</div>
+            <div class="chips" id="marketChips"></div>
+            <div class="rows">
+              <button class="row" data-field="feeRate" id="row_feeRate">
+                <span class="row-ic">%</span>
+                <span class="row-l"><b>수수료율</b><i id="feeRateNote">마켓이 떼 가는 수수료율</i></span>
+                <span class="row-v" id="v_feeRate">6.63%</span>
+              </button>
+            </div>
+            <div class="sub-block" style="margin-top:2px;padding-top:12px">
+              <div class="sub-title" style="margin-bottom:4px">
+                <label class="sw">
+                  <input type="checkbox" id="feeVatChk"><span class="track"></span>
+                  <span class="sw-l">수수료 VAT 별도 (쿠팡 등)</span>
+                </label>
+              </div>
+            </div>
+            <div class="helper" id="marketNote">스마트스토어 · Npay + 판매수수료 (일반 등급 기준, 부가세 포함)</div>
+          </div></div>
         </div>
-        <div class="sub-block" style="margin-top:2px;padding-top:12px">
-          <div class="sub-title" style="margin-bottom:4px">
-            <label class="sw">
-              <input type="checkbox" id="feeVatChk"><span class="track"></span>
-              <span class="sw-l">수수료 VAT 별도 (쿠팡 등)</span>
-            </label>
-          </div>
-        </div>
-        <div class="helper" id="marketNote">스마트스토어 · Npay + 판매수수료 (일반 등급 기준, 부가세 포함)</div>
       </div>
 
-      <div class="card">
-        <div class="card-h"><h3><span class="step">3</span> 배송비·부가세</h3></div>
-        <div class="sub-title"><b>배송비는 누가 내나요?</b></div>
-        <div class="seg" id="shipSeg" style="margin-bottom:12px">
-          <button data-mode="free" class="on">무료배송</button>
-          <button data-mode="customer">고객 부담</button>
-          <button data-mode="seller">판매자 부담</button>
-        </div>
-        <div class="rows">
-          <button class="row hide" data-field="customerShip" id="row_customerShip">
-            <span class="row-ic">🚚</span>
-            <span class="row-l"><b>고객이 내는 배송비</b><i>매출에 더해지는 배송비</i></span>
-            <span class="row-v" id="v_customerShip">3,000원</span>
-          </button>
-          <button class="row" data-field="shipCost" id="row_shipCost">
-            <span class="row-ic">📮</span>
-            <span class="row-l"><b id="shipCostLabel">내가 내는 택배비</b><i id="shipCostNote">택배사에 지급하는 돈</i></span>
-            <span class="row-v" id="v_shipCost">3,000원</span>
-          </button>
-        </div>
-        <div class="helper" id="shipHelper"></div>
+      <div class="acc" id="acc3">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc3Body" data-acc="3">
+          <span class="acc-num">3</span>
+          <span class="acc-title">배송비·부가세 설정</span>
+          <span class="acc-sum" id="sum3">무료배송 · 일반과세</span>
+          <span class="acc-ar" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body" id="acc3Body">
+          <div class="acc-in"><div class="acc-pad">
+            <div class="sub-title"><b>배송비는 누가 내나요?</b></div>
+            <div class="seg" id="shipSeg" style="margin-bottom:12px">
+              <button data-mode="free" class="on">무료배송</button>
+              <button data-mode="customer">고객 부담</button>
+              <button data-mode="seller">판매자 부담</button>
+            </div>
+            <div class="rows">
+              <button class="row hide" data-field="customerShip" id="row_customerShip">
+                <span class="row-ic">🚚</span>
+                <span class="row-l"><b>고객이 내는 배송비</b><i>매출에 더해지는 배송비</i></span>
+                <span class="row-v" id="v_customerShip">3,000원</span>
+              </button>
+              <button class="row" data-field="shipCost" id="row_shipCost">
+                <span class="row-ic">📮</span>
+                <span class="row-l"><b id="shipCostLabel">내가 내는 택배비</b><i id="shipCostNote">택배사에 지급하는 돈</i></span>
+                <span class="row-v" id="v_shipCost">3,000원</span>
+              </button>
+            </div>
+            <div class="helper" id="shipHelper"></div>
 
-        <div class="sub-title" style="margin-top:16px"><b>부가세 신고 대상인가요?</b></div>
-        <div class="seg" id="vatSeg" style="margin-bottom:12px">
-          <button data-vat="general" class="on">일반과세</button>
-          <button data-vat="simple">간이·면세</button>
+            <div class="sub-title" style="margin-top:16px"><b>부가세 신고 대상인가요?</b></div>
+            <div class="seg" id="vatSeg" style="margin-bottom:12px">
+              <button data-vat="general" class="on">일반과세</button>
+              <button data-vat="simple">간이·면세</button>
+            </div>
+            <div class="rows">
+              <button class="row" data-field="returnRate" id="row_returnRate">
+                <span class="row-ic">↩️</span>
+                <span class="row-l"><b>반품·불량 충당</b><i>미리 빼 두는 비율 (0~50%)</i></span>
+                <span class="row-v" id="v_returnRate">3%</span>
+              </button>
+            </div>
+            <div class="helper" id="vatHelper">일반과세는 판매가에 포함된 부가세(10/110)를 떼고 계산해요. 간이·면세는 부가세를 떼지 않아요.</div>
+          </div></div>
         </div>
-        <div class="rows">
-          <button class="row" data-field="returnRate" id="row_returnRate">
-            <span class="row-ic">↩️</span>
-            <span class="row-l"><b>반품·불량 충당</b><i>미리 빼 두는 비율 (0~50%)</i></span>
-            <span class="row-v" id="v_returnRate">3%</span>
-          </button>
-        </div>
-        <div class="helper" id="vatHelper">일반과세는 판매가에 포함된 부가세(10/110)를 떼고 계산해요. 간이·면세는 부가세를 떼지 않아요.</div>
       </div>
 
-      <div class="action-col">
-        <button class="btn-gold" id="btnSpeech">🎤 말로 입력</button>
-        <div class="speech-note">안드로이드 크롬은 마이크 권한을 허용하면 말로 입력돼요. 아이폰·미지원 브라우저는 큰 숫자판으로 똑같이 1초!</div>
+      <div class="acc" id="acc4">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc4Body" data-acc="4">
+          <span class="acc-num">4</span>
+          <span class="acc-title">목표 마진·판매가 역산</span>
+          <span class="acc-sum" id="sum4">목표 20% → 14,397원</span>
+          <span class="acc-ar" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body" id="acc4Body">
+          <div class="acc-in"><div class="acc-pad">
+            <div class="acc-hint">원하는 마진율을 고르면 팔아야 할 권장 판매가를 역산해요.</div>
+            <div class="seg small" id="targetSeg" style="margin-bottom:14px">
+              <button data-m="10">10%</button>
+              <button data-m="20" class="on">20%</button>
+              <button data-m="30">30%</button>
+              <button data-m="40">40%</button>
+            </div>
+            <div class="inv-out">
+              <div><span>권장 판매가</span><b id="invRec">14,397원</b></div>
+              <button class="btn-ghost" id="btnRound100"><span>100원 올림 적용</span><b id="invRound">14,400원</b></button>
+            </div>
+            <div class="inv-be">손익분기 판매가 (마진 0%) <b id="invBE">10,880원</b></div>
+            <div class="inv-msg" id="invMsg"></div>
+          </div></div>
+        </div>
       </div>
-      <div class="btn-row">
-        <button class="btn-line" id="btnSave">💾 이 상품 저장</button>
-        <button class="btn-line" id="btnReset">↺ 기본값으로</button>
+
+      <div class="action-col final-actions">
+        <button class="btn-line btn-temp" id="btnTempSave" type="button">📝 임시저장 (비교 기록)</button>
+        <button class="btn-gold" id="btnConfirm" type="button">✅ 최종확정 (상품함 저장)</button>
       </div>
+
+      <div class="card tight hist-card" id="histCard">
+        <button class="toggle-line hist-toggle" id="histToggle" type="button" aria-expanded="false" aria-controls="histBody">
+          <span class="hist-ttl">🕘 최근 계산 기록 <b id="histCount">(0/15)</b></span>
+          <span class="hist-sum" id="histSum">아직 없어요</span>
+          <span class="ar">▾</span>
+        </button>
+        <div class="hist-body" id="histBody">
+          <div class="hist-empty" id="histEmpty">판매가·원가를 바꿔 보며 [임시저장]을 누르면 여기서 최대 15개를 한눈에 비교할 수 있어요.</div>
+          <div class="hist-list" id="histList"></div>
+          <button class="btn-line hist-clear" id="btnHistClear" type="button">기록 비우기</button>
+        </div>
+      </div>
+
+      <button class="btn-line btn-reset-line" id="btnReset" type="button">↺ 기본값으로</button>
 
       <div class="card tight">
         <button class="toggle-line" id="calcProcessBtn">계산 과정 보기 <span class="ar">▾</span></button>
@@ -695,24 +798,6 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
   <button class="kp-done" id="kpDone">완료</button>
 </div>
 
-<!-- speech sheet -->
-<div class="sheet" id="speechSheet" aria-hidden="true">
-  <div class="grab"></div>
-  <button id="spClose" style="position:absolute;right:14px;top:12px;font-size:13px;font-weight:800;color:var(--sub);padding:6px 8px">닫기</button>
-  <div class="sp-body">
-    <div class="sp-mic" id="spMic">🎤</div>
-    <div class="sp-title" id="spTitle">듣고 있어요…</div>
-    <div class="sp-sub" id="spSub">예: “판매가 만구천구백, 원가 육천삼백, 배송비 삼천”</div>
-    <div class="sp-heard" id="spHeard">말씀하시면 여기에 받아 적어요.</div>
-    <div class="sp-list" id="spList"></div>
-    <div class="sp-actions">
-      <button class="btn-gold" id="spApply" style="display:none">이대로 계산하기</button>
-      <button class="btn-line" id="spRetry">다시 말하기</button>
-      <button class="btn-line" id="spKeypad" style="display:none">큰 숫자판으로 넣기</button>
-    </div>
-  </div>
-</div>
-
 <!-- product name modal -->
 <div class="modal" id="nameModal">
   <div class="modal-card">
@@ -844,7 +929,8 @@ function defaultState(){
     ledger: sampleLedger(),
     samplesCleared:false,
     sort:'high',
-    ledgerMonth: curMonth()
+    ledgerMonth: curMonth(),
+    calcHistory: []
   };
 }
 
@@ -875,7 +961,10 @@ function loadState(){
       ledger: s.ledger,
       samplesCleared: !!s.samplesCleared,
       sort: s.sort==='low' ? 'low' : 'high',
-      ledgerMonth: /^\d{4}-\d{2}$/.test(s.ledgerMonth||'') ? s.ledgerMonth : d.ledgerMonth
+      ledgerMonth: /^\d{4}-\d{2}$/.test(s.ledgerMonth||'') ? s.ledgerMonth : d.ledgerMonth,
+      calcHistory: Array.isArray(s.calcHistory) ? s.calcHistory.filter(function(r){
+        return r && typeof r === 'object' && isFinite(Number(r.price));
+      }).slice(0, 15) : []
     };
     // 시장 프리셋 누락 보정
     DEFAULT_MARKETS.forEach(function(dm){
@@ -970,113 +1059,13 @@ function inverse(c, targetPct, vatType){
   return {rec:rec, round100:round100, be:be, impossible: rec == null, K:K};
 }
 
-/* ══════════════ 한국어 숫자 말 파서 ══════════════ */
-var KOR_DIG = {'영':0,'공':0,'일':1,'이':2,'삼':3,'사':4,'오':5,'육':6,'칠':7,'팔':8,'구':9};
-var KOR_UNIT = {'십':10,'백':100,'천':1000};
-function korToNumber(input){
-  var s = String(input||'').replace(/\s+/g,'').replace(/,/g,'');
-  if(!s) return null;
-  if(/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
-  var parts = s.split('점');
-  var intPart = parts[0] || '';
-  var decPart = parts.length > 1 ? parts[1] : '';
-  var total = 0, cur = 0, hasAny = false;
-  for(var i=0;i<intPart.length;i++){
-    var ch = intPart[i];
-    if(ch >= '0' && ch <= '9'){ cur = cur*10 + Number(ch); hasAny = true; continue; }
-    if(KOR_DIG[ch] !== undefined){
-      // "십" 등 단위 앞에 오는 숫자
-      if(cur !== 0){ total += cur; cur = 0; }
-      cur = KOR_DIG[ch]; hasAny = true; continue;
-    }
-    if(KOR_UNIT[ch] !== undefined){
-      if(cur === 0) cur = 1;
-      total += cur * KOR_UNIT[ch]; cur = 0; hasAny = true; continue;
-    }
-    if(ch === '만'){
-      if(cur === 0 && total === 0) cur = 1;
-      total = (total + cur) * 10000; cur = 0; hasAny = true; continue;
-    }
-    if(ch === '억'){
-      if(cur === 0 && total === 0) cur = 1;
-      total = (total + cur) * 100000000; cur = 0; hasAny = true; continue;
-    }
-    // 모르는 글자는 무시
-  }
-  var value = total + cur;
-  if(decPart){
-    var digits = '';
-    for(var j=0;j<decPart.length;j++){
-      var d = decPart[j];
-      if(d >= '0' && d <= '9') digits += d;
-      else if(KOR_DIG[d] !== undefined) digits += String(KOR_DIG[d]);
-    }
-    if(digits) value = parseFloat(String(value) + '.' + digits);
-  }
-  return hasAny ? value : null;
-}
-
-var SPEECH_KEYS = [
-  {field:'price',        words:['판매가','판매값','파는가격','판매']},
-  {field:'cost',         words:['도매가','매입가','원가','도매','매입']},
-  {field:'customerShip', words:['고객배송비','받는배송비']},
-  {field:'shipCost',     words:['배송비','택배비','배송']},
-  {field:'pack',         words:['포장비','포장']},
-  {field:'ad',           words:['광고비','광고']},
-  {field:'feeRate',      words:['수수료율','수수료']},
-  {field:'returnRate',   words:['반품률','반품충당','반품']},
-  {field:'targetMargin', words:['목표마진','마진율','마진']}
-];
-
-function parseSpeech(text){
-  var raw = String(text||'').replace(/\s+/g, ' ').trim();
-  if(!raw) return [];
-  // 1) 문장에서 키워드 위치를 모두 찾는다 (긴 단어 우선, 겹치면 앞·긴 것만)
-  var found = [];
-  SPEECH_KEYS.forEach(function(key){
-    key.words.forEach(function(w){
-      var idx = raw.indexOf(w);
-      while(idx !== -1){
-        found.push({field:key.field, word:w, idx:idx, end:idx + w.length});
-        idx = raw.indexOf(w, idx + w.length);
-      }
-    });
-  });
-  found.sort(function(a,b){ return a.idx - b.idx || (b.end - b.idx) - (a.end - a.idx); });
-  var chosen = [];
-  found.forEach(function(f){
-    for(var i=0;i<chosen.length;i++){
-      var c = chosen[i];
-      if(f.idx < c.end && c.idx < f.end) return; // 겹치면 버림
-    }
-    chosen.push(f);
-  });
-  // 2) 키워드 다음부터 다음 키워드 전까지에서 앞쪽 숫자 덩어리만 뽑는다
-  var out = [];
-  for(var k=0;k<chosen.length;k++){
-    var cur = chosen[k];
-    var nextStart = (k+1 < chosen.length) ? chosen[k+1].idx : raw.length;
-    var seg = raw.slice(cur.end, nextStart);
-    var m = seg.match(/[\s]*([0-9][0-9,.]*|[영공일이삼사오육칠팔구십백천만억점\s]+)/);
-    if(!m) continue;
-    var token = m[1].replace(/\s+/g,'').replace(/,/g,'');
-    if(!token) continue;
-    var val = korToNumber(token);
-    if(val === null || !isFinite(val)) continue;
-    // 중복 필드(같은 항목을 두 번 말한 경우)는 뒤에 말한 값으로 덮어쓴다
-    var existing = out.filter(function(o){ return o.field === cur.field; })[0];
-    if(existing){ existing.value = val; existing.text = raw.slice(cur.idx, nextStart).trim(); }
-    else out.push({field:cur.field, value:val, text: raw.slice(cur.idx, nextStart).trim()});
-  }
-  return out;
-}
-
 /* ══════════════ DOM 렌더 ══════════════ */
 var activeTab = 'calc';
 
 function renderAll(){
   renderMarketChips();
   renderCalc();
+  renderCalcHistory();
   renderProducts();
   renderLedger();
   renderSettings();
@@ -1245,8 +1234,15 @@ function renderCalc(){
     $('invMsg').textContent = '';
   }
 
+  // 접이식 단계 헤더의 요약값 (값이 바뀌면 즉시 갱신)
+  var shipLabel = c.shipMode === 'customer' ? '고객 부담' : (c.shipMode === 'seller' ? '판매자 부담' : '무료배송');
+  $('sum1').textContent = fmt(c.price) + ' / ' + fmtWon(c.cost);
+  $('sum2').textContent = m.name + ' ' + fmtRate(c.feeRate);
+  $('sum3').textContent = shipLabel + ' · ' + (vatType === 'general' ? '일반과세' : '간이·면세');
+  $('sum4').textContent = '목표 ' + c.targetMargin + '% → ' + (inv.rec != null ? fmtWon(inv.rec) : '불가');
+
   // 저장 버튼 라벨
-  $('btnSave').textContent = c.editingId ? '💾 수정 저장' : '💾 이 상품 저장';
+  $('btnConfirm').textContent = c.editingId ? '✅ 최종확정 (수정 저장)' : '✅ 최종확정 (상품함 저장)';
 }
 
 function renderProcess(res, inv){
@@ -1327,6 +1323,25 @@ function bindCalcEvents(){
   });
 }
 
+/* ── 단계별 접이식(아코디언): 한 번에 하나만 펼쳐 화면을 짧게 유지 ── */
+function setAccordionOpen(idx){
+  Array.prototype.forEach.call(document.querySelectorAll('#tab-calc .acc'), function(acc){
+    var on = !!idx && acc.id === ('acc' + idx);
+    acc.classList.toggle('open', on);
+    var h = acc.querySelector('.acc-h');
+    if(h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+}
+function bindAccordionEvents(){
+  Array.prototype.forEach.call(document.querySelectorAll('#tab-calc .acc-h'), function(h){
+    h.addEventListener('click', function(){
+      var acc = h.parentNode;
+      if(acc.classList.contains('open')) setAccordionOpen(null);
+      else setAccordionOpen(acc.id.replace('acc',''));
+    });
+  });
+}
+
 /* ══════════════ 키패드 ══════════════ */
 var kp = {field:null, buf:''};
 
@@ -1377,10 +1392,8 @@ function openKeypad(field){
 function closeKeypad(){
   $('keypad').classList.remove('open');
   $('keypad').setAttribute('aria-hidden','true');
-  if(!$('speechSheet').classList.contains('open')) {
-    $('overlay').classList.remove('show');
-    document.body.style.overflow = '';
-  }
+  $('overlay').classList.remove('show');
+  document.body.style.overflow = '';
   kp.field = null;
 }
 function commitKeypad(silent){
@@ -1431,152 +1444,149 @@ function bindKeypadEvents(){
   });
 }
 
-/* ══════════════ 말로 입력 ══════════════ */
-var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-var recog = null, spParsed = [], spTimer = null;
+/* ══════════════ 최근 계산 기록(임시저장) · 최종확정 ══════════════ */
+var HIST_MAX = 15;
 
-function openSpeechSheet(){
-  $('overlay').classList.add('show');
-  $('speechSheet').classList.add('open');
-  $('speechSheet').setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
-  $('spList').innerHTML = '';
-  $('spApply').style.display = 'none';
-  $('spKeypad').style.display = 'none';
-  $('spHeard').textContent = '말씀하시면 여기에 받아 적어요.';
+function histTimeLabel(at){
+  var d = new Date(at), now = new Date();
+  var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  return sameDay ? hm : ((d.getMonth()+1) + '/' + d.getDate() + ' ' + hm);
 }
-function closeSpeechSheet(){
-  if(spTimer){ clearTimeout(spTimer); spTimer = null; }
-  if(recog){ try{ recog.stop(); }catch(e){} }
-  $('speechSheet').classList.remove('open');
-  $('speechSheet').setAttribute('aria-hidden','true');
-  $('overlay').classList.remove('show');
-  document.body.style.overflow = '';
-  $('spMic').classList.remove('listening');
+function histShipLabel(mode){
+  return mode === 'customer' ? '고객 부담' : (mode === 'seller' ? '판매자 부담' : '무료배송');
 }
-function speechFail(msg, showKeypad){
-  if(spTimer){ clearTimeout(spTimer); spTimer = null; }
-  $('spMic').classList.remove('listening');
-  $('spTitle').textContent = '못 들었어요';
-  $('spSub').textContent = msg || '큰 숫자 버튼으로 넣어 주세요.';
-  $('spApply').style.display = 'none';
-  $('spKeypad').style.display = showKeypad === false ? 'none' : 'flex';
-  $('spRetry').style.display = 'flex';
-}
-function startSpeech(){
-  if(!SR){
-    closeSpeechSheetIfAny();
-    toast('이 브라우저는 말로 입력을 지원하지 않아요. 큰 숫자판으로 똑같이 1초면 돼요.');
-    openKeypad('price');
-    return;
-  }
-  openSpeechSheet();
-  $('spMic').classList.add('listening');
-  $('spTitle').textContent = '듣고 있어요…';
-  $('spSub').textContent = '예: “판매가 만구천구백, 원가 육천삼백, 배송비 삼천”';
-  $('spHeard').textContent = '말씀하시면 여기에 받아 적어요.';
-  $('spList').innerHTML = '';
-  $('spApply').style.display = 'none';
-  $('spKeypad').style.display = 'none';
-  $('spRetry').style.display = 'flex';
-  try{
-    recog = new SR();
-    recog.lang = 'ko-KR';
-    recog.continuous = false;
-    recog.interimResults = false;
-    recog.maxAlternatives = 1;
-    recog.onresult = function(ev){
-      var text = '';
-      try{ text = ev.results[0][0].transcript || ''; }catch(e){}
-      handleSpeechText(text);
-    };
-    recog.onerror = function(ev){
-      var code = ev && ev.error ? ev.error : '';
-      if(code === 'not-allowed' || code === 'service-not-allowed'){
-        speechFail('마이크 권한이 꺼져 있어요. 주소창 옆 자물쇠에서 마이크를 허용해 주세요.', true);
-      } else if(code === 'no-speech'){
-        speechFail('소리가 잘 안 들렸어요. 다시 말하거나 큰 숫자 버튼으로 넣어 주세요.', true);
-      } else {
-        speechFail('지금은 말로 입력을 쓸 수 없어요. 큰 숫자 버튼으로 넣어 주세요.', true);
-      }
-    };
-    recog.onend = function(){
-      $('spMic').classList.remove('listening');
-    };
-    recog.start();
-    if(spTimer) clearTimeout(spTimer);
-    spTimer = setTimeout(function(){
-      if($('speechSheet').classList.contains('open') && $('spMic').classList.contains('listening')){
-        speechFail('잘 안 들려요. 다시 말하거나 큰 숫자 버튼으로 넣어 주세요.', true);
-        try{ recog.stop(); }catch(e){}
-      }
-    }, 9000);
-  }catch(e){
-    speechFail('말로 입력을 시작하지 못했어요. 큰 숫자 버튼으로 넣어 주세요.', true);
-  }
-}
-function closeSpeechSheetIfAny(){
-  if($('speechSheet').classList.contains('open')) closeSpeechSheet();
-}
-function fieldLabel(f){
-  if(f === 'targetMargin') return '목표 마진';
-  return FIELD_META[f] ? FIELD_META[f].label : f;
-}
-function handleSpeechText(text){
-  if(spTimer){ clearTimeout(spTimer); spTimer = null; }
-  $('spHeard').textContent = text || '(아무 말도 못 들었어요)';
-  spParsed = parseSpeech(text);
-  var list = $('spList'); list.innerHTML = '';
-  if(!spParsed.length){
-    speechFail('못 들었어요. 예: “판매가 만구천구백, 원가 육천삼백, 배송비 삼천”', true);
-    return;
-  }
-  $('spMic').classList.remove('listening');
-  $('spTitle').textContent = '이렇게 들었어요';
-  $('spSub').textContent = '맞으면 [이대로 계산하기]를 눌러 주세요.';
-  spParsed.forEach(function(p){
-    var d = document.createElement('div');
-    d.className = 'sp-item';
-    var unit = (p.field === 'feeRate' || p.field === 'returnRate' || p.field === 'targetMargin') ? '%' : '원';
-    var val = (unit === '%') ? fmtRate(p.value) : fmtWon(p.value);
-    d.innerHTML = '<span>' + esc(fieldLabel(p.field)) + '</span><b>' + val + '</b>';
-    list.appendChild(d);
-  });
-  $('spApply').style.display = 'flex';
-  $('spKeypad').style.display = 'none';
-  $('spRetry').style.display = 'flex';
-}
-function applySpeech(){
-  if(!spParsed.length) return;
-  var applied = 0;
-  spParsed.forEach(function(p){
-    if(p.field === 'targetMargin'){
-      state.calc.targetMargin = Math.max(0, Math.min(90, p.value));
-      applied++;
-    } else if(p.field === 'feeRate'){
-      setCalcField('feeRate', p.value);
-      applied++;
-    } else {
-      setCalcField(p.field, p.value);
-      applied++;
+function snapshotCalc(){
+  var res = calc(state.calc, state.settings.vatType);
+  if(!res.ok) return {ok:false, reason:res.reason};
+  var c = state.calc;
+  var m = marketById(c.marketId);
+  return {
+    ok:true,
+    rec:{
+      id: uid(), at: Date.now(),
+      marketId: c.marketId, marketName: m.name,
+      price: num(c.price), cost: num(c.cost), pack: num(c.pack), ad: num(c.ad),
+      feeRate: num(c.feeRate), feeVat: !!c.feeVat,
+      shipMode: c.shipMode, shipCost: num(c.shipCost), customerShip: num(c.customerShip),
+      returnRate: num(c.returnRate), vatType: state.settings.vatType,
+      targetMargin: num(c.targetMargin),
+      profit: res.profit, margin: res.margin
     }
-  });
-  saveState(); renderCalc(); renderMarketChips();
-  closeSpeechSheet();
-  toast('말로 입력한 값으로 계산했어요');
+  };
 }
-function bindSpeechEvents(){
-  $('btnSpeech').addEventListener('click', startSpeech);
-  $('spRetry').addEventListener('click', startSpeech);
-  $('spClose').addEventListener('click', closeSpeechSheet);
-  $('spApply').addEventListener('click', applySpeech);
-  $('spKeypad').addEventListener('click', function(){
-    closeSpeechSheet();
-    openKeypad('price');
+function addCalcSnapshot(){
+  var snap = snapshotCalc();
+  if(!snap.ok){
+    toast(snap.reason === 'price' ? '판매가를 먼저 넣어 주세요' : '수수료율을 다시 확인해 주세요');
+    if(snap.reason === 'price') openKeypad('price');
+    return;
+  }
+  if(!Array.isArray(state.calcHistory)) state.calcHistory = [];
+  state.calcHistory.unshift(snap.rec);
+  if(state.calcHistory.length > HIST_MAX) state.calcHistory = state.calcHistory.slice(0, HIST_MAX);
+  saveState();
+  renderCalcHistory();
+  toast('비교 기록에 임시저장했어요 (현재 ' + state.calcHistory.length + '/' + HIST_MAX + '개)');
+}
+function restoreCalcRecord(id){
+  var rec = (state.calcHistory || []).filter(function(x){ return x.id === id; })[0];
+  if(!rec) return;
+  state.calc = {
+    price: rec.price, cost: rec.cost, pack: rec.pack, ad: rec.ad,
+    marketId: rec.marketId, feeRate: rec.feeRate, feeVat: !!rec.feeVat,
+    shipMode: rec.shipMode, shipCost: rec.shipCost, customerShip: rec.customerShip,
+    returnRate: rec.returnRate, targetMargin: rec.targetMargin || 20, editingId: null
+  };
+  state.settings.vatType = rec.vatType === 'simple' ? 'simple' : 'general';
+  saveState();
+  renderMarketChips(); renderCalc(); renderSettings(); renderCalcHistory();
+  window.scrollTo(0, 0);
+  toast('계산 기록을 불러왔어요. 다시 고쳐서 비교해 보세요');
+}
+function productFromRecord(rec){
+  var m = marketById(rec.marketId);
+  var d = new Date(rec.at || Date.now());
+  return {
+    id: uid(), sample:false, confirmed:true,
+    name: '계산기록 ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()),
+    marketId: rec.marketId, marketName: m.name,
+    price: rec.price, cost: rec.cost, feeRate: rec.feeRate, feeVat: !!rec.feeVat,
+    shipMode: rec.shipMode, shipCost: rec.shipCost, customerShip: rec.customerShip,
+    pack: rec.pack, ad: rec.ad, returnRate: rec.returnRate,
+    vatType: rec.vatType || 'general',
+    savedAt: dateStr(0)
+  };
+}
+function confirmCalcRecord(id){
+  var rec = (state.calcHistory || []).filter(function(x){ return x.id === id; })[0];
+  if(!rec) return;
+  state.products.push(productFromRecord(rec));
+  saveState();
+  renderProducts(); renderCalcHistory();
+  toast('최종확정! 상품함에 저장했어요');
+}
+function deleteCalcRecord(id){
+  state.calcHistory = (state.calcHistory || []).filter(function(x){ return x.id !== id; });
+  saveState(); renderCalcHistory();
+  toast('기록 1개를 지웠어요');
+}
+function clearCalcHistory(){
+  if(!(state.calcHistory || []).length) return;
+  state.calcHistory = [];
+  saveState(); renderCalcHistory();
+  toast('계산 기록을 비웠어요');
+}
+function renderCalcHistory(){
+  var list = state.calcHistory || [];
+  $('histCount').textContent = '(' + list.length + '/' + HIST_MAX + ')';
+  var box = $('histList'); box.innerHTML = '';
+  $('histEmpty').classList.toggle('hide', list.length > 0);
+  $('btnHistClear').style.display = list.length ? 'flex' : 'none';
+  if(!list.length){
+    $('histSum').textContent = '아직 없어요';
+    return;
+  }
+  $('histSum').textContent = '최근 ' + fmtWon(list[0].profit) + ' · ' + num(list[0].margin).toFixed(1) + '%';
+  // 가장 마진율이 높은 기록 1개에만 담백한 '마진 TOP' 배지 (2건 이상일 때)
+  var topId = null;
+  if(list.length >= 2){
+    var mx = -Infinity;
+    list.forEach(function(r){ if(num(r.margin) > mx){ mx = num(r.margin); topId = r.id; } });
+  }
+  list.forEach(function(r, i){
+    var neg = num(r.profit) < 0;
+    var row = document.createElement('div');
+    row.className = 'hrow';
+    row.setAttribute('data-hid', r.id);
+    row.innerHTML =
+      '<button class="hrow-main" type="button" data-act="restore">' +
+        '<span class="hrow-top">' +
+          '<span class="hrow-time">#' + (i+1) + ' · ' + esc(histTimeLabel(r.at)) + '</span>' +
+          '<span class="hrow-mk">' + esc(r.marketName || marketById(r.marketId).name) + '</span>' +
+          (r.id === topId ? '<span class="hrow-badge">마진 TOP</span>' : '') +
+        '</span>' +
+        '<span class="hrow-mid">' + fmtWon(r.price) + ' → <b class="' + (neg ? 'neg' : 'pos') + '">' + fmtWon(r.profit) + '</b> · <b>' + num(r.margin).toFixed(1) + '%</b></span>' +
+        '<span class="hrow-sub">원가 ' + fmtWon(r.cost) + ' · ' + esc(histShipLabel(r.shipMode)) + ' · ' + (r.vatType === 'simple' ? '간이·면세' : '일반과세') + '</span>' +
+      '</button>' +
+      '<div class="hrow-acts">' +
+        '<button class="hrow-conf" type="button" data-act="confirm">확정</button>' +
+        '<button class="hrow-del" type="button" data-act="del" aria-label="기록 삭제">✕</button>' +
+      '</div>';
+    row.querySelector('[data-act="restore"]').addEventListener('click', function(){ restoreCalcRecord(r.id); });
+    row.querySelector('[data-act="confirm"]').addEventListener('click', function(){ confirmCalcRecord(r.id); });
+    row.querySelector('[data-act="del"]').addEventListener('click', function(){ deleteCalcRecord(r.id); });
+    box.appendChild(row);
   });
-  $('overlay').addEventListener('click', function(){
-    if($('speechSheet').classList.contains('open')) closeSpeechSheet();
+}
+function bindHistoryEvents(){
+  $('histToggle').addEventListener('click', function(){
+    var open = $('histCard').classList.toggle('open');
+    $('histToggle').classList.toggle('open', open);
+    $('histToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  $('btnTempSave').addEventListener('click', addCalcSnapshot);
+  $('btnHistClear').addEventListener('click', clearCalcHistory);
 }
 
 /* ══════════════ 상품함 ══════════════ */
@@ -1636,7 +1646,7 @@ function renderProducts(){
     card.className = 'pcard';
     card.setAttribute('data-id', p.id);
     card.innerHTML =
-      '<div class="pc-top"><b>' + esc(p.name) + '</b><span class="pc-market">' + esc(p.marketName || marketById(p.marketId).name) + '</span></div>' +
+      '<div class="pc-top"><b>' + esc(p.name) + '</b>' + (p.confirmed ? '<span class="pc-badge">✅ 확정</span>' : '') + '<span class="pc-market">' + esc(p.marketName || marketById(p.marketId).name) + '</span></div>' +
       '<div class="pc-mid">' +
         '<div class="pc-stat"><i>판매가</i><b>' + fmtWon(p.price) + '</b></div>' +
         '<div class="pc-stat"><i>순이익</i><b class="' + (neg ? 'neg' : 'pos') + '">' + fmtWon(x.profit) + '</b></div>' +
@@ -1687,7 +1697,7 @@ function openNameModal(){
   if(state.calc.editingId){
     editing = state.products.filter(function(x){ return x.id === state.calc.editingId; })[0] || null;
   }
-  $('nameModalTitle').textContent = editing ? '상품 수정 저장' : '상품 이름 짓기';
+  $('nameModalTitle').textContent = editing ? '상품 수정 저장' : '최종확정 · 상품 이름 짓기';
   $('nameInput').value = editing ? editing.name : '상품 ' + (state.products.length + 1);
   $('nameSaveNew').classList.toggle('hide', !editing);
   pendingNameNew = false;
@@ -1704,6 +1714,7 @@ function saveProductFromModal(asNew){
   var item = {
     id: editing ? editing.id : uid(),
     sample:false,
+    confirmed:true,
     name:name,
     marketId:c.marketId, marketName:m.name,
     price:c.price, cost:c.cost, feeRate:c.feeRate, feeVat:!!c.feeVat,
@@ -1719,7 +1730,7 @@ function saveProductFromModal(asNew){
   } else {
     state.products.push(item);
     state.calc.editingId = null;
-    toast('상품함에 ‘' + name + '’ 저장했어요');
+    toast('최종확정! 상품함에 저장했어요');
   }
   saveState();
   closeNameModal();
@@ -1732,7 +1743,7 @@ function bindProductEvents(){
       saveState(); renderProducts();
     });
   });
-  $('btnSave').addEventListener('click', openNameModal);
+  $('btnConfirm').addEventListener('click', openNameModal);
   $('nameCancel').addEventListener('click', closeNameModal);
   $('nameOk').addEventListener('click', function(){ saveProductFromModal(false); });
   $('nameSaveNew').addEventListener('click', function(){ saveProductFromModal(true); });
@@ -2044,9 +2055,10 @@ function init(){
   $('lf_date').value = todayStr();
 
   bindCalcEvents();
+  bindAccordionEvents();
   bindKeypadEvents();
-  bindSpeechEvents();
   bindProductEvents();
+  bindHistoryEvents();
   bindLedgerEvents();
   bindSettingsEvents();
   Array.prototype.forEach.call(document.querySelectorAll('.tabbtn'), function(b){
@@ -2055,6 +2067,7 @@ function init(){
 
   renderMarketChips();
   renderCalc();
+  renderCalcHistory();
   renderProducts();
   renderLedger();
   renderSettings();
@@ -2064,9 +2077,11 @@ init();
 
 /* 테스트·검증용(화면에는 영향 없음) */
 window.__sj1 = {
-  calc: calc, inverse: inverse, parseSpeech: parseSpeech, korToNumber: korToNumber,
+  calc: calc, inverse: inverse,
   getState: function(){ return clone(state); },
-  setState: function(s){ state = s; saveState(); renderMarketChips(); renderCalc(); renderProducts(); renderLedger(); renderSettings(); },
+  setState: function(s){ state = s; saveState(); renderMarketChips(); renderCalc(); renderCalcHistory(); renderProducts(); renderLedger(); renderSettings(); },
+  addCalcSnapshot: addCalcSnapshot, restoreCalcRecord: restoreCalcRecord, confirmCalcRecord: confirmCalcRecord,
+  renderCalcHistory: renderCalcHistory,
   switchTab: switchTab
 };
 })();
