@@ -248,10 +248,19 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .kp-chips::-webkit-scrollbar{display:none}
 .kp-chip{flex:0 0 auto;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;background:var(--chip);color:#475569}
 .kp-chip.on{background:var(--navy);color:#fff}
-.kp-display{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;padding:8px 6px 10px;
-  border-bottom:2px solid var(--navy);margin-bottom:10px;min-height:62px}
-.kp-display #kpVal{font-size:42px;font-weight:900;letter-spacing:-1.4px;color:var(--ink);line-height:1.1}
-.kp-display small{font-size:19px;font-weight:800;color:var(--sub)}
+.kp-display{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:8px 6px 8px;
+  border-bottom:2px solid var(--navy);margin-bottom:8px;min-height:62px}
+.kp-display #kpVal{flex:1 1 auto;min-width:0;width:100%;height:48px;border:0;outline:none;background:transparent;padding:0;margin:0;
+  font-family:inherit;font-size:42px;font-weight:900;letter-spacing:-1.4px;color:var(--ink);line-height:1.15;text-align:right;
+  caret-color:var(--navy);-webkit-tap-highlight-color:transparent;border-radius:0}
+.kp-display #kpVal:focus{outline:none;box-shadow:none}
+.kp-display #kpVal::selection{background:rgba(250,204,21,.45)}
+.kp-display small{flex:0 0 auto;font-size:19px;font-weight:800;color:var(--sub)}
+.kp-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 8px}
+.kp-hint{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.kp-clear{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:1.5px solid #FCA5A5;background:#FEF2F2;color:#B91C1C;border-radius:999px;padding:6px 10px;
+  font-size:12px;font-weight:900;letter-spacing:-.3px;line-height:1.1;white-space:nowrap;transition:background .08s ease}
+.kp-clear:active{background:#FEE2E2}
 .kp-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kp-key{height:54px;border-radius:15px;background:#F3F5F9;font-size:23px;font-weight:900;color:var(--ink);
   display:flex;align-items:center;justify-content:center;transition:background .08s ease}
@@ -622,11 +631,18 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
         <div class="acc-body" id="acc4Body">
           <div class="acc-in"><div class="acc-pad">
             <div class="acc-hint">원하는 마진율을 고르면 팔아야 할 권장 판매가를 역산해요.</div>
-            <div class="seg small" id="targetSeg" style="margin-bottom:14px">
+            <div class="seg small" id="targetSeg" style="margin-bottom:10px">
               <button data-m="10">10%</button>
               <button data-m="20" class="on">20%</button>
               <button data-m="30">30%</button>
               <button data-m="40">40%</button>
+            </div>
+            <div class="rows" style="margin-bottom:12px">
+              <button class="row" data-field="targetMargin" id="row_targetMargin" type="button">
+                <span class="row-ic">🎯</span>
+                <span class="row-l"><b>목표 마진 직접 입력</b><i>0~90% 직접 넣어요</i></span>
+                <span class="row-v" id="v_targetMargin">20%</span>
+              </button>
             </div>
             <div class="inv-out">
               <div><span>권장 판매가</span><b id="invRec">14,397원</b></div>
@@ -814,12 +830,13 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
   <div class="grab"></div>
   <div class="kp-head"><b id="kpLabel">판매가</b><button id="kpCancel">닫기</button></div>
   <div class="kp-chips" id="kpChips"></div>
-  <div class="kp-display"><span id="kpVal">0</span><small id="kpUnit">원</small></div>
+  <div class="kp-display"><input id="kpVal" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="0" aria-label="입력한 숫자"><small id="kpUnit">원</small></div>
+  <div class="kp-tools"><span class="kp-hint">숫자 사이를 눌러 원하는 자리만 고칠 수 있어요</span><button type="button" class="kp-clear" id="kpClear">전체 지우기</button></div>
   <div class="kp-keys">
     <button class="kp-key" data-k="1">1</button><button class="kp-key" data-k="2">2</button><button class="kp-key" data-k="3">3</button>
     <button class="kp-key" data-k="4">4</button><button class="kp-key" data-k="5">5</button><button class="kp-key" data-k="6">6</button>
     <button class="kp-key" data-k="7">7</button><button class="kp-key" data-k="8">8</button><button class="kp-key" data-k="9">9</button>
-    <button class="kp-key" data-k="00">00</button><button class="kp-key" data-k="0">0</button><button class="kp-key fn" data-k="del">⌫</button>
+    <button class="kp-key" data-k="00" id="kpDotKey">00</button><button class="kp-key" data-k="0">0</button><button class="kp-key fn" data-k="del">⌫</button>
   </div>
   <button class="kp-done" id="kpDone">완료</button>
 </div>
@@ -868,9 +885,10 @@ var FIELD_META = {
   feeRate:     {label:'수수료율',          unit:'%',  dec:true},
   customerShip:{label:'고객이 내는 배송비', unit:'원', dec:false},
   shipCost:    {label:'택배비',            unit:'원', dec:false},
-  returnRate:  {label:'반품·불량 충당',    unit:'%',  dec:true}
+  returnRate:  {label:'반품·불량 충당',    unit:'%',  dec:true},
+  targetMargin:{label:'목표 마진율',       unit:'%',  dec:true}
 };
-var KP_ORDER = ['price','cost','pack','ad','feeRate','customerShip','shipCost','returnRate'];
+var KP_ORDER = ['price','cost','pack','ad','feeRate','customerShip','shipCost','returnRate','targetMargin'];
 
 /* ══════════════ 유틸 ══════════════ */
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1141,6 +1159,9 @@ function setCalcField(field, value){
   if(field === 'returnRate'){
     if(v > 50){ v = 50; toast('반품률은 0~50%까지만 넣을 수 있어요'); }
     state.calc.returnRate = v;
+  } else if(field === 'targetMargin'){
+    if(v > 90){ v = 90; toast('목표 마진율은 0~90%까지만 넣을 수 있어요'); }
+    state.calc.targetMargin = v;
   } else if(field === 'feeRate'){
     state.calc.feeRate = v;
     // 마켓 프리셋에도 저장 (100.0% 이상은 잘못된 값이라 저장하지 않음)
@@ -1167,6 +1188,7 @@ function renderCalc(){
   $('v_customerShip').textContent = fmtWon(c.customerShip);
   $('v_shipCost').textContent = fmtWon(c.shipCost);
   $('v_returnRate').textContent = fmtRate(c.returnRate);
+  $('v_targetMargin').textContent = fmtRate(c.targetMargin);
 
   // 시장 표시
   var m = marketById(c.marketId);
@@ -1372,7 +1394,9 @@ function bindAccordionEvents(){
 }
 
 /* ══════════════ 키패드 ══════════════ */
-var kp = {field:null, buf:''};
+/* kp.buf = 콤마 없는 숫자 원본 문자열, 커서 위치는 표시 문자열(input)과 원본 사이를 변환해 맞춘다 */
+var kp = {field:null, buf:'', selS:0, selE:0};
+var KP_MAX = 12;
 
 function fmtBuf(field, buf){
   if(buf === '' || buf === '-') return '0';
@@ -1381,6 +1405,72 @@ function fmtBuf(field, buf){
   var n = parts[0] === '' ? '0' : parts[0];
   n = Number(n).toLocaleString('ko-KR');
   return parts.length > 1 ? n + '.' + parts[1] : n;
+}
+function kpIsDigit(ch){ return ch >= '0' && ch <= '9'; }
+/* 원본(buf)을 표시창에 보여 줄 문자열로 (정수 항목은 콤마 자동 포맷) */
+function dispText(field, raw){
+  if(raw === '') return '0';
+  if(FIELD_META[field].dec) return raw;
+  var digits = raw.replace(/^0+(?=\d)/, '');
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+/* 원본 커서 위치(ri) → 표시 문자열 커서 위치 */
+function rawToDisp(field, raw, ri){
+  var text = dispText(field, raw);
+  if(raw === '') return text.length;
+  if(FIELD_META[field].dec) return Math.max(0, Math.min(ri, text.length));
+  var want = Math.max(0, Math.min(ri, raw.length)), d = 0, pos = 0;
+  while(pos < text.length && d < want){
+    if(kpIsDigit(text.charAt(pos))) d++;
+    pos++;
+  }
+  return pos;
+}
+/* 표시 문자열 커서 위치(di) → 원본 커서 위치 (콤마는 세지 않음) */
+function dispToRaw(field, raw, di){
+  if(raw === '') return 0;
+  var text = dispText(field, raw);
+  if(FIELD_META[field].dec) return Math.max(0, Math.min(di, raw.length));
+  var d = 0;
+  for(var i = 0; i < di && i < text.length; i++){ if(kpIsDigit(text.charAt(i))) d++; }
+  return Math.min(d, raw.length);
+}
+/* 앞쪽 0 정리 (0.5 같은 소수는 유지) + 커서 보정 */
+function normRaw(field, raw, caret){
+  if(raw === '') return {raw:'', caret:0};
+  if(FIELD_META[field].dec){
+    var i = 0;
+    while(i < raw.length - 1 && raw.charAt(i) === '0' && kpIsDigit(raw.charAt(i + 1))) i++;
+    if(i > 0){ raw = raw.slice(i); caret = Math.max(0, caret - i); }
+    return {raw:raw, caret:Math.max(0, Math.min(caret, raw.length))};
+  }
+  var j = 0;
+  while(j < raw.length - 1 && raw.charAt(j) === '0') j++;
+  if(j > 0){ raw = raw.slice(j); caret = Math.max(0, caret - j); }
+  return {raw:raw, caret:Math.max(0, Math.min(caret, raw.length))};
+}
+function kpEl(){ return $('kpVal'); }
+/* 표시창 갱신 + 콤마 보정된 커서 위치로 selection 지정 */
+function renderKp(cs, ce){
+  var el = kpEl();
+  if(!kp.field) return;
+  var text = dispText(kp.field, kp.buf);
+  el.value = text;
+  if(cs == null) cs = kp.buf.length;
+  if(ce == null) ce = cs;
+  var ds = rawToDisp(kp.field, kp.buf, cs);
+  var de = rawToDisp(kp.field, kp.buf, ce);
+  if(de < ds) de = ds;
+  try { el.focus({preventScroll:true}); } catch(err){ try { el.focus(); } catch(err2){} }
+  try { el.setSelectionRange(ds, de); } catch(err){}
+  kp.selS = ds; kp.selE = de;
+}
+function kpReadSel(){
+  var el = kpEl();
+  var s = el.selectionStart, e = el.selectionEnd;
+  if(s == null || e == null){ s = kp.selS || 0; e = kp.selE || 0; }
+  if(e < s) e = s;
+  return [s, e];
 }
 function readBuf(){
   var b = kp.buf;
@@ -1393,7 +1483,7 @@ function openKeypad(field){
   kp.field = field;
   var cur = state.calc[field];
   var s = (cur == null ? '' : String(cur));
-  if(field === 'feeRate' || field === 'returnRate'){ /* 소수 유지 */ }
+  if(FIELD_META[field].dec){ /* 소수 항목은 그대로 */ }
   else { s = String(round(num(cur))); }
   kp.buf = (s === '0') ? '' : s;
   // 칩 렌더
@@ -1412,11 +1502,23 @@ function openKeypad(field){
   });
   $('kpLabel').textContent = FIELD_META[field].label;
   $('kpUnit').textContent = FIELD_META[field].unit;
-  $('kpVal').textContent = fmtBuf(field, kp.buf);
+  /* 지금 입력 중인 항목 칩이 가로 스크롤 밖에 있으면 보이도록 옮긴다 */
+  var onChip = chips.querySelector('.kp-chip.on');
+  if(onChip){
+    var chipsLeft = chips.getBoundingClientRect().left;
+    chips.scrollLeft = Math.max(0, chips.scrollLeft + onChip.getBoundingClientRect().left - chipsLeft - 10);
+  }
+  /* 수수료율·반품율처럼 소수가 필요한 항목은 00 자리에 소수점(.) 키를 둔다 */
+  if($('kpDotKey')){
+    if(FIELD_META[field].dec){ $('kpDotKey').setAttribute('data-k', '.'); $('kpDotKey').textContent = '.'; }
+    else { $('kpDotKey').setAttribute('data-k', '00'); $('kpDotKey').textContent = '00'; }
+  }
   $('overlay').classList.add('show');
   $('keypad').classList.add('open');
   $('keypad').setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
+  kp.selS = 0; kp.selE = 0;
+  renderKp(kp.buf.length, kp.buf.length);
 }
 function closeKeypad(){
   $('keypad').classList.remove('open');
@@ -1441,27 +1543,99 @@ function commitKeypad(silent){
     toast(marketById(state.calc.marketId).name + ' 수수료율을 ' + fmtRate(v) + '(으)로 저장했어요');
   }
 }
+/* 커서 위치(또는 드래그 선택 구간)에서 삽입·삭제 */
 function kpPress(k){
   if(!kp.field) return;
   var meta = FIELD_META[kp.field];
-  var buf = kp.buf;
-  if(k === 'del'){ buf = buf.slice(0, -1); }
-  else if(k === '.'){ if(meta.dec && buf.indexOf('.') === -1){ buf = (buf === '' ? '0' : buf) + '.'; } }
-  else if(k === '00'){ if(buf !== '') buf += '00'; }
-  else { if(buf === '0') buf = k; else buf += k; }
-  if(buf.length > 12) buf = buf.slice(0, 12);
-  kp.buf = buf;
-  $('kpVal').textContent = fmtBuf(kp.field, buf);
+  var raw = kp.buf;
+  var text = dispText(kp.field, raw);
+  var sel = kpReadSel();
+  var ds = Math.max(0, Math.min(sel[0], text.length));
+  var de = Math.max(ds, Math.min(sel[1], text.length));
+  var rs = dispToRaw(kp.field, raw, ds);
+  var re = dispToRaw(kp.field, raw, de);
+  if(re < rs) re = rs;
+  var out = null, rc = rs;
+
+  if(k === 'del'){
+    if(re > rs){ out = raw.slice(0, rs) + raw.slice(re); rc = rs; }
+    else if(rs > 0){ out = raw.slice(0, rs - 1) + raw.slice(rs); rc = rs - 1; }
+    else { renderKp(rs, rs); return; }
+    if(out === ''){ kp.buf = ''; renderKp(0, 0); return; }
+  } else if(k === '.'){
+    if(!meta.dec) return;
+    var dot = raw.indexOf('.');
+    if(dot !== -1 && !(dot >= rs && dot < re)) return;
+    var ins = (raw === '') ? '0.' : '.';
+    out = raw.slice(0, rs) + ins + raw.slice(re);
+    rc = rs + ins.length;
+    if(out.charAt(0) === '.'){ out = '0' + out; rc++; }
+  } else if(k === '00'){
+    if(raw === '') return;
+    out = raw.slice(0, rs) + '00' + raw.slice(re);
+    rc = rs + 2;
+  } else {
+    out = raw.slice(0, rs) + k + raw.slice(re);
+    rc = rs + 1;
+  }
+  if(out.length > KP_MAX) return; /* 자리 수 제한: 기존 값은 그대로 둔다 */
+  var norm = normRaw(kp.field, out, rc);
+  kp.buf = norm.raw;
+  renderKp(norm.caret, norm.caret);
+}
+
+function kpClearAll(){
+  if(!kp.field) return;
+  kp.buf = '';
+  renderKp(0, 0);
 }
 
 function bindKeypadEvents(){
+  /* 키패드 버튼을 눌러도 표시창(input)의 커서·선택이 풀리지 않게 포커스 이동을 막는다 */
+  function keepFocus(b){ b.addEventListener('mousedown', function(e){ e.preventDefault(); }); }
   Array.prototype.forEach.call(document.querySelectorAll('.kp-key'), function(b){
     b.addEventListener('click', function(){ kpPress(b.getAttribute('data-k')); });
+    keepFocus(b);
   });
+  if($('kpClear')){
+    $('kpClear').addEventListener('click', function(){ kpClearAll(); });
+    keepFocus($('kpClear'));
+  }
   $('kpDone').addEventListener('click', function(){ commitKeypad(false); });
   $('kpCancel').addEventListener('click', function(){ kp.field = null; closeKeypad(); });
   $('overlay').addEventListener('click', function(){
     if($('keypad').classList.contains('open')) { kp.field = null; closeKeypad(); }
+  });
+  /* 시스템 키보드가 아니라 붙여넣기·하드웨어 키보드 등으로 값이 바뀌는 경우를 대비해 정리 */
+  var el = kpEl();
+  el.addEventListener('input', function(){
+    if(!kp.field) return;
+    var meta = FIELD_META[kp.field];
+    var v = el.value || '';
+    var caretDisp = el.selectionStart == null ? v.length : el.selectionStart;
+    var before = v.slice(0, caretDisp);
+    function clean(str, keepDot){
+      var out = '', seenDot = false;
+      for(var i = 0; i < str.length; i++){
+        var ch = str.charAt(i);
+        if(kpIsDigit(ch)) out += ch;
+        else if(keepDot && ch === '.' && !seenDot){ out += ch; seenDot = true; }
+      }
+      return out;
+    }
+    var raw = clean(v, meta.dec);
+    var rc = clean(before, meta.dec).length;
+    if(raw.charAt(0) === '.'){ raw = '0' + raw; rc++; }
+    if(raw.length > KP_MAX){ raw = raw.slice(0, KP_MAX); if(rc > KP_MAX) rc = KP_MAX; }
+    var norm = normRaw(kp.field, raw, rc);
+    kp.buf = norm.raw;
+    renderKp(norm.caret, norm.caret);
+  });
+  el.addEventListener('blur', function(){
+    if(kp.field && el.selectionStart != null){ kp.selS = el.selectionStart; kp.selE = el.selectionEnd; }
+  });
+  el.addEventListener('select', function(){
+    if(kp.field && el.selectionStart != null){ kp.selS = el.selectionStart; kp.selE = el.selectionEnd; }
   });
   window.addEventListener('keydown', function(e){
     if(!$('keypad').classList.contains('open') || !kp.field) return;
