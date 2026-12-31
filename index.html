@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,6 +16,7 @@
 <title>사장님비서 1탄 · 온라인 셀러 마진·매출 계산기</title>
 <style>
 :root{
+  color-scheme:light only;
   --navy:#0B1F3A; --navy2:#14365C; --navy3:#1B4A78; --ink:#0F172A;
   --gold:#FACC15; --gold2:#FDE047; --gold-d:#EAB308;
   --emerald:#10B981; --emerald-d:#059669; --emerald-l:#34D399;
@@ -44,11 +47,10 @@ input,select{font-family:inherit;color:inherit}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
   padding:12px 16px;background:rgba(241,244,249,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid rgba(226,232,240,.7)}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
-.brand-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,var(--gold2),var(--gold));
-  color:var(--navy);font-weight:900;font-size:13.5px;letter-spacing:-.3px;padding:7px 12px;border-radius:999px;
-  box-shadow:0 3px 10px rgba(250,204,21,.35);white-space:nowrap}
-.brand-sub{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;align-items:baseline;gap:7px;min-width:0}
+.brand-title{font-size:17px;font-weight:900;letter-spacing:-.5px;color:var(--navy);white-space:nowrap;line-height:1.2}
+.brand-ver{flex:0 0 auto;display:inline-block;font-size:11px;font-weight:800;color:#475569;background:#E2E8F0;
+  border:1px solid #CBD5E1;border-radius:999px;padding:2px 7px;white-space:nowrap;letter-spacing:0;line-height:1.45}
 .lock-mini{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#166534;
   background:#DCFCE7;border:1px solid #BBF7D0;border-radius:999px;padding:5px 9px;white-space:nowrap}
 
@@ -368,18 +370,29 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100.0%;height:100.0%}
 
 /* ── accordion (단계별 접이식 입력) ── */
-.acc{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
-.acc-h{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;padding:8px 12px;text-align:left}
+.acc{background:var(--card);border:2px solid #CBD5E1;border-radius:20px;margin-bottom:13px;box-shadow:var(--shadow);overflow:hidden}
+.acc.open{border-color:#0B1F3A;box-shadow:0 10px 26px rgba(11,31,58,.17)}
+.acc-h{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:9px 11px 9px 12px;text-align:left}
 .acc-h:active{background:#F7F9FC}
 .acc-num{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--gold);
   font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
 .acc.open .acc-num{background:var(--gold);color:var(--navy)}
-.acc-title{flex:0 0 auto;font-size:15px;font-weight:900;letter-spacing:-.4px;color:var(--ink);white-space:nowrap}
-.acc-sum{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:800;color:var(--sub);
-  white-space:nowrap;line-height:1.2}
+.acc-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.acc-title{font-size:15px;font-weight:900;letter-spacing:-.4px;color:var(--ink);white-space:nowrap;line-height:1.2}
+.acc-sum{max-width:100%;font-size:12px;font-weight:800;color:var(--sub);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .acc.open .acc-sum{color:var(--navy)}
-.acc-ar{flex:0 0 auto;width:14px;text-align:center;font-size:14px;color:#94A3B8;transition:transform .2s ease;line-height:1}
-.acc.open .acc-ar{transform:rotate(180deg);color:var(--navy)}
+/* 알약형 펼침/접힘 버튼 (4단계 카드 + 최근 계산 기록 공용) */
+.fold-pill{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:1px;
+  min-width:64px;height:38px;padding:0 7px 0 11px;border:1.5px solid #64748B;border-radius:999px;
+  background:#FFFFFF;color:#0B1F3A;font-size:13px;font-weight:900;letter-spacing:-.2px;line-height:1;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(15,23,42,.08);transition:background .15s ease,color .15s ease,border-color .15s ease}
+.fold-pill .ar-chev{width:16px;height:16px;flex:0 0 auto;transition:transform .2s ease}
+.fold-pill .ar-close{display:none}
+.acc.open .fold-pill,.hist-card.open .fold-pill{background:var(--gold);border-color:var(--navy);color:var(--navy)}
+.acc.open .fold-pill .ar-open,.hist-card.open .fold-pill .ar-open{display:none}
+.acc.open .fold-pill .ar-close,.hist-card.open .fold-pill .ar-close{display:inline}
+.acc.open .fold-pill .ar-chev,.hist-card.open .fold-pill .ar-chev{transform:rotate(180deg)}
 .acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;
   transition:grid-template-rows .24s ease, visibility 0s linear .24s}
 .acc.open .acc-body{grid-template-rows:1fr;visibility:visible;
@@ -389,10 +402,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .acc-hint{font-size:12px;font-weight:700;color:var(--sub);line-height:1.5;margin:0 0 10px}
 .acc-hint-top{margin:0 0 8px}
 @media (max-width:380px){
-  .acc-h{gap:6px;padding:8px 10px}
+  .acc-h{gap:8px;padding:9px 9px 9px 10px}
   .acc-num{width:26px;height:26px;font-size:14px}
-  .acc-title{font-size:14px;letter-spacing:-.5px}
-  .acc-sum{font-size:11px}
+  .acc-title{font-size:14.5px;letter-spacing:-.5px}
+  .acc-sum{font-size:11.5px}
+  .fold-pill{min-width:64px;height:36px;padding:0 7px 0 10px}
 }
 
 /* ── 순서 안내 한 줄 ── */
@@ -405,12 +419,14 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 .btn-reset-line{height:46px;font-size:13.5px;color:var(--sub);margin-bottom:14px}
 
 /* ── 최근 계산 기록(임시저장 비교) ── */
-.hist-card{margin-bottom:14px}
-.hist-toggle{gap:8px;padding:2px 2px;min-height:44px}
-.hist-ttl{flex:0 0 auto;font-size:14.5px;font-weight:900;color:var(--navy);white-space:nowrap}
+.hist-card{margin-bottom:14px;border:2px solid #CBD5E1}
+.hist-card.open{border-color:#0B1F3A;box-shadow:0 10px 26px rgba(11,31,58,.17)}
+.hist-toggle{gap:10px;padding:2px 2px;min-height:48px;justify-content:flex-start}
+.hist-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.hist-ttl{font-size:14.5px;font-weight:900;color:var(--navy);white-space:nowrap;line-height:1.2}
 .hist-ttl b{font-weight:900;color:var(--sub);font-size:13px}
-.hist-sum{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:800;color:var(--emerald-d);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-sum{max-width:100%;font-size:12px;font-weight:800;color:var(--emerald-d);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .hist-body{display:none;margin-top:10px;border-top:1px solid var(--line2);padding-top:12px}
 .hist-card.open .hist-body{display:block}
 .hist-empty{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.6;background:#F6F8FB;border-radius:12px;padding:12px 13px;text-align:center}
@@ -444,8 +460,8 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-pill">사장님비서 1탄</span>
-      <span class="brand-sub">마진·매출 계산기</span>
+      <span class="brand-title">마진·매출 계산기</span>
+      <span class="brand-ver" id="appVersion">v2026.12.31</span>
     </div>
     <span class="lock-mini">🔒 내 폰에만 저장</span>
   </header>
@@ -478,9 +494,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
       <div class="acc open" id="acc1">
         <button class="acc-h" type="button" aria-expanded="true" aria-controls="acc1Body" data-acc="1">
           <span class="acc-num">1</span>
-          <span class="acc-title">가격·원가 입력</span>
-          <span class="acc-sum" id="sum1">19,900 / 6,300원</span>
-          <span class="acc-ar" aria-hidden="true">▾</span>
+          <span class="acc-main">
+            <span class="acc-title">가격·원가 입력</span>
+            <span class="acc-sum" id="sum1">19,900 / 6,300원</span>
+          </span>
+          <span class="acc-ar fold-pill" aria-hidden="true"><span class="ar-t ar-open">열기</span><span class="ar-t ar-close">닫기</span><svg class="ar-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
         <div class="acc-body" id="acc1Body">
           <div class="acc-in"><div class="acc-pad">
@@ -514,9 +532,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
       <div class="acc" id="acc2">
         <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc2Body" data-acc="2">
           <span class="acc-num">2</span>
-          <span class="acc-title">마켓·수수료 선택</span>
-          <span class="acc-sum" id="sum2">스마트스토어 6.63%</span>
-          <span class="acc-ar" aria-hidden="true">▾</span>
+          <span class="acc-main">
+            <span class="acc-title">마켓·수수료 선택</span>
+            <span class="acc-sum" id="sum2">스마트스토어 6.63%</span>
+          </span>
+          <span class="acc-ar fold-pill" aria-hidden="true"><span class="ar-t ar-open">열기</span><span class="ar-t ar-close">닫기</span><svg class="ar-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
         <div class="acc-body" id="acc2Body">
           <div class="acc-in"><div class="acc-pad">
@@ -545,9 +565,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
       <div class="acc" id="acc3">
         <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc3Body" data-acc="3">
           <span class="acc-num">3</span>
-          <span class="acc-title">배송비·부가세 설정</span>
-          <span class="acc-sum" id="sum3">무료배송 · 일반과세</span>
-          <span class="acc-ar" aria-hidden="true">▾</span>
+          <span class="acc-main">
+            <span class="acc-title">배송비·부가세 설정</span>
+            <span class="acc-sum" id="sum3">무료배송 · 일반과세</span>
+          </span>
+          <span class="acc-ar fold-pill" aria-hidden="true"><span class="ar-t ar-open">열기</span><span class="ar-t ar-close">닫기</span><svg class="ar-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
         <div class="acc-body" id="acc3Body">
           <div class="acc-in"><div class="acc-pad">
@@ -591,9 +613,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
       <div class="acc" id="acc4">
         <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc4Body" data-acc="4">
           <span class="acc-num">4</span>
-          <span class="acc-title">목표 마진·판매가 역산</span>
-          <span class="acc-sum" id="sum4">목표 20% → 14,397원</span>
-          <span class="acc-ar" aria-hidden="true">▾</span>
+          <span class="acc-main">
+            <span class="acc-title">목표 마진·판매가 역산</span>
+            <span class="acc-sum" id="sum4">목표 20% → 14,397원</span>
+          </span>
+          <span class="acc-ar fold-pill" aria-hidden="true"><span class="ar-t ar-open">열기</span><span class="ar-t ar-close">닫기</span><svg class="ar-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
         <div class="acc-body" id="acc4Body">
           <div class="acc-in"><div class="acc-pad">
@@ -621,9 +645,11 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 
       <div class="card tight hist-card" id="histCard">
         <button class="toggle-line hist-toggle" id="histToggle" type="button" aria-expanded="false" aria-controls="histBody">
-          <span class="hist-ttl">🕘 최근 계산 기록 <b id="histCount">(0/15)</b></span>
-          <span class="hist-sum" id="histSum">아직 없어요</span>
-          <span class="ar">▾</span>
+          <span class="hist-main">
+            <span class="hist-ttl">🕘 최근 계산 기록 <b id="histCount">(0/15)</b></span>
+            <span class="hist-sum" id="histSum">아직 없어요</span>
+          </span>
+          <span class="fold-pill" aria-hidden="true"><span class="ar-t ar-open">열기</span><span class="ar-t ar-close">닫기</span><svg class="ar-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
         <div class="hist-body" id="histBody">
           <div class="hist-empty" id="histEmpty">판매가·원가를 바꿔 보며 [임시저장]을 누르면 여기서 최대 15개를 한눈에 비교할 수 있어요.</div>
@@ -817,6 +843,9 @@ main{flex:1;padding:14px 16px 118px;overflow-x:hidden}
 <script>
 (function(){
 'use strict';
+
+/* ══════════════ 버전 (업데이트할 때 이 날짜만 바꾸면 됨) ══════════════ */
+const APP_VERSION = 'v2026.12.31';
 
 /* ══════════════ 상수 & 기본값 ══════════════ */
 var STORE_KEY = 'sj1_v1_state';
@@ -2044,6 +2073,8 @@ function switchTab(tab){
 
 /* ══════════════ 초기화 ══════════════ */
 function init(){
+  var verEl = $('appVersion');
+  if(verEl) verEl.textContent = APP_VERSION;
   var loaded = loadState();
   if(!loaded){ state = defaultState(); saveState(); }
 
